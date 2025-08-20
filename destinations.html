@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Destinations - Heritage Bengal</title>
+    <meta name="description" content="Explore West Bengal's magnificent heritage destinations including UNESCO World Heritage sites, ancient temples, and royal palaces.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Kalam:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/bengali-design-system.css">
+    <link rel="stylesheet" href="css/bengali-animations.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo & Brand -->
+                <div class="brand">
+                    <div class="logo">
+                        <span class="bengali-char">হ</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Heritage Bengal</h1>
+                        <p class="bengali">ঐতিহ্য বাংলা</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                            <small class="bengali">হোম</small>
+                        </a></li>
+                        <li><a href="destinations.html" class="nav-link active">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Heritage Sites</span>
+                            <small class="bengali">ঐতিহ্য</small>
+                        </a></li>
+                        <li><a href="festivals.html" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Festivals</span>
+                            <small class="bengali">উৎসব</small>
+                        </a></li>
+                        <li><a href="experiences.html" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Experiences</span>
+                            <small class="bengali">অভিজ্ঞতা</small>
+<a href="artists.html" class="nav-link">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Artists</span>
+                        <small class="bengali">শিল্পী</small>
+                    </a>
+                        </a></li>
+                        <li><a href="guides.html" class="nav-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Local Guides</span>
+                            <small class="bengali">গাইড</small>
+                        </a></li>
+                        <li><a href="trip-planner.html" class="nav-link">
+                            <i class="fas fa-route"></i>
+                            <span>Plan Trip</span>
+                            <small class="bengali">পরিকল্পনা</small>
+                        </a></li>
+                        <li><a href="food-guide.html" class="nav-link">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Guide</span>
+                            <small class="bengali">খাবার</small>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">Heritage Destinations</h1>
+                <p class="page-subtitle bengali">ঐতিহ্যবাহী গন্তব্যসমূহ</p>
+                <p class="page-description">
+                    Discover West Bengal's magnificent heritage sites, from UNESCO World Heritage monuments 
+                    to ancient temples and royal palaces that tell the story of Bengal's rich cultural legacy.
+                </p>
+            </div>
+        </div>
+        <div class="heritage-pattern"></div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="destinationSearch" placeholder="Search destinations...">
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all" data-type="category">
+                        <i class="fas fa-th-large"></i>
+                        All Sites
+                    </button>
+                    <button class="filter-btn" data-filter="palace" data-type="category">
+                        <i class="fas fa-crown"></i>
+                        Palaces
+                    </button>
+                    <button class="filter-btn" data-filter="temple" data-type="category">
+                        <i class="fas fa-place-of-worship"></i>
+                        Temples
+                    </button>
+                    <button class="filter-btn" data-filter="monument" data-type="category">
+                        <i class="fas fa-monument"></i>
+                        Monuments
+                    </button>
+                    <button class="filter-btn" data-filter="unesco" data-type="special">
+                        <i class="fas fa-star"></i>
+                        UNESCO Sites
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Heritage Map -->
+    <section class="heritage-map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Interactive Heritage Map</h2>
+                <p>Navigate through Bengal's cultural landscape</p>
+            </div>
+            <div id="heritageMap" class="heritage-map">
+                <!-- Map will be rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section class="destinations-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Heritage Destinations</h2>
+                <p>Journey through time with Bengal's architectural marvels</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="destinationsLoading" class="loading">
+                <div class="spinner"></div>
+            </div>
+            
+            <!-- Destinations Grid -->
+            <div id="destinationsGrid" class="destinations-grid">
+                <!-- Destinations will be loaded dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="destinationsEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>No destinations found</h3>
+                <p>Try adjusting your search or filters to find heritage sites.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNESCO Heritage Spotlight -->
+    <section class="unesco-spotlight">
+        <div class="container">
+            <div class="section-header">
+                <h2>UNESCO World Heritage Sites</h2>
+                <p class="bengali">ইউনেস্কো বিশ্ব ঐতিহ্যবাহী স্থান</p>
+            </div>
+            <div id="unescoSites" class="unesco-grid">
+                <!-- UNESCO sites will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips Section -->
+    <section class="travel-tips-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Travel Tips & Guidelines</h2>
+                <p>Make the most of your heritage journey</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Best Time to Visit</h3>
+                    <p>October to March offers pleasant weather for exploring heritage sites. Avoid monsoon season for outdoor monuments.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photography Guidelines</h3>
+                    <p>Most sites allow photography but check for restrictions. Some areas may require special permits for professional photography.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>Entry Tickets</h3>
+                    <p>Purchase tickets online when available to avoid queues. Some sites offer combo tickets for multiple attractions.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Guided Tours</h3>
+                    <p>Consider hiring certified guides for deeper insights into history and architecture of the monuments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Travel Assistant -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>Heritage Assistant</h4>
+                <span class="bengali">ঐতিহ্য সহায়ক</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Hello! I can help you discover Bengal's heritage destinations. Ask me about specific sites, travel tips, or plan your heritage tour!</p>
+                    <small class="bengali">নমস্কার! আমি ঐতিহ্যবাহী স্থান সম্পর্কে সাহায্য করতে পারি।</small>
+                </div>
+                <div class="message-time"></div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" id="chatInput" placeholder="Ask about destinations, history, travel tips...">
+                <button id="voiceInput" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Float Button -->
+    <button class="chatbot-float" id="chatbotFloat">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge" id="chatNotification">1</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <h3>Heritage Bengal</h3>
+                    </div>
+                    <p>Discover West Bengal's rich cultural heritage through authentic experiences and local connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Destinations</h4>
+                    <ul>
+                        <li><a href="#murshidabad">Murshidabad</a></li>
+                        <li><a href="#bishnupur">Bishnupur</a></li>
+                        <li><a href="#cooch-behar">Cooch Behar</a></li>
+                        <li><a href="#kolkata">Kolkata Heritage</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Experiences</h4>
+                    <ul>
+                        <li><a href="festivals.html">Cultural Festivals</a></li>
+                        <li><a href="experiences.html">Craft Workshops</a></li>
+                        <li><a href="food-guide.html">Culinary Tours</a></li>
+                        <li><a href="guides.html">Local Guides</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Travel Guidelines</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Bengal. Supporting West Bengal Tourism Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/bengali-animations.js"></script>
+    <script src="js/heritage-map.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

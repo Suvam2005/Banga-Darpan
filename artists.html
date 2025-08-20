@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Artists - Heritage Bengal</title>
+    <meta name="description" content="Discover talented local artists of West Bengal showcasing traditional and contemporary art forms.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Kalam:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/bengali-design-system.css">
+    <link rel="stylesheet" href="css/bengali-animations.css">
+    <link rel="stylesheet" href="css/artists.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo & Brand -->
+                <div class="brand">
+                    <div class="logo">
+                        <span class="bengali-char">হ</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Heritage Bengal</h1>
+                        <p class="bengali">ঐতিহ্য বাংলা</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                            <small class="bengali">হোম</small>
+                        </a></li>
+                        <li><a href="destinations.html" class="nav-link">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Heritage Sites</span>
+                            <small class="bengali">ঐতিহ্য</small>
+                        </a></li>
+                        <li><a href="festivals.html" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Festivals</span>
+                            <small class="bengali">উৎসব</small>
+                        </a></li>
+                        <li><a href="experiences.html" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Experiences</span>
+                            <small class="bengali">অভিজ্ঞতা</small>
+                        </a></li>
+                        <li><a href="guides.html" class="nav-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Local Guides</span>
+                            <small class="bengali">গাইড</small>
+                        </a></li>
+                        <li><a href="artists.html" class="nav-link active">
+                            <i class="fas fa-paint-brush"></i>
+                            <span>Artists</span>
+                            <small class="bengali">শিল্পী</small>
+                        </a></li>
+                        <li><a href="trip-planner.html" class="nav-link">
+                            <i class="fas fa-route"></i>
+                            <span>Plan Trip</span>
+                            <small class="bengali">পরিকল্পনা</small>
+                        </a></li>
+                        <li><a href="food-guide.html" class="nav-link">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Guide</span>
+                            <small class="bengali">খাবার</small>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">Local Artists</h1>
+                <p class="page-subtitle bengali">স্থানীয় শিল্পীগণ</p>
+                <p class="page-description">
+                    Discover the talented artists of West Bengal who keep our cultural traditions alive through their masterful crafts, 
+                    from terracotta sculptors to textile weavers and contemporary painters.
+                </p>
+            </div>
+        </div>
+        <div class="heritage-pattern"></div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="artistSearch" placeholder="Search artists by name or specialty...">
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all" data-type="category">
+                        <i class="fas fa-th-large"></i>
+                        All Artists
+                    </button>
+                    <button class="filter-btn" data-filter="terracotta" data-type="specialty">
+                        <i class="fas fa-mountain"></i>
+                        Terracotta
+                    </button>
+                    <button class="filter-btn" data-filter="textile" data-type="specialty">
+                        <i class="fas fa-tshirt"></i>
+                        Textiles
+                    </button>
+                    <button class="filter-btn" data-filter="painting" data-type="specialty">
+                        <i class="fas fa-paint-brush"></i>
+                        Painting
+                    </button>
+                    <button class="filter-btn" data-filter="sculpture" data-type="specialty">
+                        <i class="fas fa-statue"></i>
+                        Sculpture
+                    </button>
+                </div>
+                <div class="sort-controls">
+                    <select id="sortArtists">
+                        <option value="name">Sort by Name</option>
+                        <option value="rating">Sort by Rating</option>
+                        <option value="experience">Sort by Experience</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Artist Section -->
+    <section class="featured-artist-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Artist of the Month</h2>
+                <p>Meet our featured master artisan</p>
+            </div>
+            <div class="featured-artist" id="featuredArtist">
+                <!-- Featured artist will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Artists Grid -->
+    <section class="artists-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Artists</h2>
+                <p>Discover the creative talents of Bengal</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="artistsLoading" class="loading">
+                <div class="spinner"></div>
+            </div>
+            
+            <!-- Artists Grid -->
+            <div id="artistsGrid" class="artists-grid">
+                <!-- Artists will be loaded dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="artistsEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+<div class="artist-actions">
+                        <button class="btn btn-primary book-workshop-btn" data-artist-id="${artist.id}">
+                            <i class="fas fa-calendar-check"></i>
+                            Book Workshop
+                        </button>
+                        <button class="btn btn-secondary contact-artist-btn" data-artist-id="${artist.id}">
+                            <i class="fas fa-envelope"></i>
+                            Contact Artist
+                        </button>
+                    </div>
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>No artists found</h3>
+                <p>Try adjusting your search or filters to find artists.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artist Specialties Section -->
+    <section class="artist-specialties-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Artistic Specialties</h2>
+                <p class="bengali">শিল্পের বিশেষত্ব</p>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-card terracotta">
+                    <div class="specialty-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Terracotta Art</h3>
+                    <p>Traditional clay sculptures and decorative pieces, especially from Bishnupur, showcasing intricate detailing.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Sculpting</span>
+                        <span class="feature-tag">Pottery</span>
+                        <span class="feature-tag">Tiles</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card textile">
+                    <div class="specialty-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Textile Weaving</h3>
+                    <p>Handloom textiles including silk sarees, cotton fabrics, and traditional weaving techniques passed down through generations.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Silk Weaving</span>
+                        <span class="feature-tag">Cotton Fabric</span>
+                        <span class="feature-tag">Traditional Patterns</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card painting">
+                    <div class="specialty-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Painting</h3>
+                    <p>Contemporary and traditional paintings reflecting Bengal's cultural heritage and modern artistic expressions.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Watercolor</span>
+                        <span class="feature-tag">Acrylic</span>
+                        <span class="feature-tag">Traditional Art</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card sculpture">
+                    <div class="specialty-icon">
+                        <i class="fas fa-statue"></i>
+                    </div>
+                    <h3>Sculpture</h3>
+                    <p>Stone, wood, and metal sculptures that blend traditional techniques with contemporary artistic vision.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Stone Carving</span>
+                        <span class="feature-tag">Wood Carving</span>
+                        <span class="feature-tag">Metal Casting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Information Section -->
+    <section class="booking-info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Connect with Artists</h2>
+                <p>How to book workshops and art tours</p>
+            </div>
+            <div class="booking-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Find Your Artist</h3>
+                        <p>Browse artist profiles, view their work, and read reviews to find the perfect match for your interests.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Contact Directly</h3>
+                        <p>Use the contact form on each artist's profile to discuss your requirements and availability.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Customize Your Experience</h3>
+                        <p>Work with the artist to personalize your workshop or tour based on your interests and skill level.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Confirm & Pay</h3>
+                        <p>Secure your booking with payment and receive detailed instructions for your artistic experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artist Benefits Section -->
+    <section class="artist-benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Local Artists?</h2>
+                <p>The advantages of learning from master artisans</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Authentic Knowledge</h3>
+                    <p>Learn traditional techniques directly from artists who have inherited these skills through generations.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Personalized Attention</h3>
+                    <p>Small group or one-on-one sessions ensure you get individualized guidance and feedback.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Hands-on Experience</h3>
+                    <p>Practical workshops where you actually create art under expert supervision.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Cultural Connection</h3>
+                    <p>Understand the cultural significance and stories behind each art form.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Travel Assistant -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>Artists Assistant</h4>
+                <span class="bengali">শিল্পী সহায়ক</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Looking for a specific type of artist or art form? I can help you find the perfect artisan for your creative interests!</p>
+                    <small class="bengali">নমস্কার! আমি শিল্পী খোঁজার ব্যাপারে সাহায্য করতে পারি।</small>
+                </div>
+                <div class="message-time"></div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" id="chatInput" placeholder="Ask about artists, specialties, workshops...">
+                <button id="voiceInput" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Float Button -->
+    <button class="chatbot-float" id="chatbotFloat">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge" id="chatNotification">1</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <h3>Heritage Bengal</h3>
+                    </div>
+                    <p>Discover West Bengal's rich cultural heritage through authentic experiences and local connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Artist Specialties</h4>
+                    <ul>
+                        <li><a href="#terracotta">Terracotta Art</a></li>
+                        <li><a href="#textile">Textile Weaving</a></li>
+                        <li><a href="#painting">Painting</a></li>
+                        <li><a href="#sculpture">Sculpture</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>For Artists</h4>
+                    <ul>
+                        <li><a href="#">Join Our Platform</a></li>
+                        <li><a href="#">Artist Resources</a></li>
+                        <li><a href="#">Workshop Guidelines</a></li>
+                        <li><a href="#">Artist Community</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Booking Guidelines</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Bengal. Supporting West Bengal Tourism Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/bengali-animations.js"></script>
+    <script src="js/artists.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

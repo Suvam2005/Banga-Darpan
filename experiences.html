@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Experiences - Heritage Bengal</title>
+    <meta name="description" content="Engage in authentic Bengali cultural experiences including craft workshops, culinary classes, and heritage tours with local artisans.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Kalam:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/bengali-design-system.css">
+    <link rel="stylesheet" href="css/bengali-animations.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo & Brand -->
+                <div class="brand">
+                    <div class="logo">
+                        <span class="bengali-char">হ</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Heritage Bengal</h1>
+                        <p class="bengali">ঐতিহ্য বাংলা</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                            <small class="bengali">হোম</small>
+                        </a></li>
+                        <li><a href="destinations.html" class="nav-link">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Heritage Sites</span>
+                            <small class="bengali">ঐতিহ্য</small>
+                        </a></li>
+                        <li><a href="festivals.html" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Festivals</span>
+                            <small class="bengali">উৎসব</small>
+                        </a></li>
+                        <li><a href="experiences.html" class="nav-link active">
+                            <i class="fas fa-users"></i>
+                            <span>Experiences</span>
+                            <small class="bengali">অভিজ্ঞতা</small>
+<a href="artists.html" class="nav-link">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Artists</span>
+                        <small class="bengali">শিল্পী</small>
+                    </a>
+                        </a></li>
+                        <li><a href="guides.html" class="nav-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Local Guides</span>
+                            <small class="bengali">গাইড</small>
+                        </a></li>
+                        <li><a href="trip-planner.html" class="nav-link">
+                            <i class="fas fa-route"></i>
+                            <span>Plan Trip</span>
+                            <small class="bengali">পরিকল্পনা</small>
+                        </a></li>
+                        <li><a href="food-guide.html" class="nav-link">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Guide</span>
+                            <small class="bengali">খাবার</small>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">Cultural Experiences</h1>
+                <p class="page-subtitle bengali">সাংস্কৃতিক অভিজ্ঞতা</p>
+                <p class="page-description">
+                    Immerse yourself in Bengal's living heritage through hands-on workshops, culinary classes, 
+                    and authentic cultural experiences guided by master artisans and local experts.
+                </p>
+            </div>
+        </div>
+        <div class="heritage-pattern"></div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="experienceSearch" placeholder="Search experiences...">
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all" data-type="category">
+                        <i class="fas fa-th-large"></i>
+                        All Experiences
+                    </button>
+                    <button class="filter-btn" data-filter="craft" data-type="category">
+                        <i class="fas fa-hammer"></i>
+                        Craft Workshops
+                    </button>
+                    <button class="filter-btn" data-filter="culinary" data-type="category">
+                        <i class="fas fa-utensils"></i>
+                        Culinary Classes
+                    </button>
+                    <button class="filter-btn" data-filter="heritage" data-type="category">
+                        <i class="fas fa-landmark"></i>
+                        Heritage Tours
+                    </button>
+                    <button class="filter-btn" data-filter="music" data-type="category">
+                        <i class="fas fa-music"></i>
+                        Music & Dance
+                    </button>
+                </div>
+                <div class="sort-controls">
+                    <select id="sortExperiences">
+                        <option value="popularity">Sort by Popularity</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="duration">Duration</option>
+                        <option value="difficulty">Difficulty Level</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Experience Section -->
+    <section class="featured-experience-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Experience</h2>
+                <p>Discover our most popular cultural immersion</p>
+            </div>
+            <div class="featured-experience" id="featuredExperience">
+                <!-- Featured experience will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Grid -->
+    <section class="experiences-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Authentic Cultural Experiences</h2>
+                <p>Learn from master artisans and cultural experts</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="experiencesLoading" class="loading">
+                <div class="spinner"></div>
+            </div>
+            
+            <!-- Experiences Grid -->
+            <div id="experiencesGrid" class="experiences-grid">
+                <!-- Experiences will be loaded dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="experiencesEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>No experiences found</h3>
+                <p>Try adjusting your search or filters to find cultural experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Categories Section -->
+    <section class="experience-categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Experience Categories</h2>
+                <p class="bengali">অভিজ্ঞতার বিভাগসমূহ</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card craft">
+                    <div class="category-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3>Traditional Crafts</h3>
+                    <p>Learn terracotta art, handloom weaving, and other traditional Bengal crafts from master artisans.</p>
+                    <ul class="category-features">
+                        <li>Terracotta workshops</li>
+                        <li>Handloom weaving</li>
+                        <li>Pottery making</li>
+                        <li>Bamboo crafts</li>
+                    </ul>
+                    <button class="category-btn" data-filter="craft">Explore Crafts</button>
+                </div>
+                
+                <div class="category-card culinary">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Culinary Experiences</h3>
+                    <p>Master authentic Bengali cooking techniques and discover the secrets of traditional recipes.</p>
+                    <ul class="category-features">
+                        <li>Bengali cooking classes</li>
+                        <li>Sweet making workshops</li>
+                        <li>Street food tours</li>
+                        <li>Fish preparation techniques</li>
+                    </ul>
+                    <button class="category-btn" data-filter="culinary">Explore Culinary</button>
+                </div>
+                
+                <div class="category-card heritage">
+                    <div class="category-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Heritage Tours</h3>
+                    <p>Deep dive into Bengal's history with expert-guided tours of palaces, temples, and cultural sites.</p>
+                    <ul class="category-features">
+                        <li>Palace tours</li>
+                        <li>Temple architecture</li>
+                        <li>Historical walks</li>
+                        <li>Cultural storytelling</li>
+                    </ul>
+                    <button class="category-btn" data-filter="heritage">Explore Heritage</button>
+                </div>
+                
+                <div class="category-card music">
+                    <div class="category-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Music & Dance</h3>
+                    <p>Experience Bengal's rich musical heritage through classical performances and dance workshops.</p>
+                    <ul class="category-features">
+                        <li>Classical music appreciation</li>
+                        <li>Folk dance workshops</li>
+                        <li>Instrument lessons</li>
+                        <li>Cultural performances</li>
+                    </ul>
+                    <button class="category-btn" data-filter="music">Explore Music</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Process Section -->
+    <section class="booking-process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How to Book Your Experience</h2>
+                <p>Simple steps to secure your cultural adventure</p>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Choose Experience</h3>
+                        <p>Browse our curated collection of authentic cultural experiences and select your preferred activity.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Check Availability</h3>
+                        <p>Select your preferred date and time. Our calendar shows real-time availability for all experiences.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Book & Pay</h3>
+                        <p>Secure your spot with online payment. Receive instant confirmation with detailed instructions.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Enjoy Experience</h3>
+                        <p>Meet your instructor at the designated location and immerse yourself in Bengal's cultural heritage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Guests Say</h2>
+                <p>Hear from travelers who've experienced Bengal's culture</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The terracotta workshop in Bishnupur was incredible! Learning from a master artisan gave me deep appreciation for this ancient art form."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <span>Cultural Enthusiast, USA</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The Bengali cooking class was amazing! I learned authentic recipes and techniques that I still use at home. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Raj Patel</h4>
+                            <span>Food Lover, UK</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The heritage photography walk opened my eyes to Kolkata's architectural beauty. The guide's knowledge was exceptional!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Maria Garcia</h4>
+                            <span>Photographer, Spain</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Travel Assistant -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>Heritage Assistant</h4>
+                <span class="bengali">ঐতিহ্য সহায়ক</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Welcome to Bengal's cultural experiences! I can help you find the perfect hands-on activity based on your interests. What would you like to learn?</p>
+                    <small class="bengali">নমস্কার! আমি সাংস্কৃতিক অভিজ্ঞতা সম্পর্কে সাহায্য করতে পারি।</small>
+                </div>
+                <div class="message-time"></div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" id="chatInput" placeholder="Ask about workshops, classes, tours...">
+                <button id="voiceInput" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Float Button -->
+    <button class="chatbot-float" id="chatbotFloat">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge" id="chatNotification">1</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <h3>Heritage Bengal</h3>
+                    </div>
+                    <p>Discover West Bengal's rich cultural heritage through authentic experiences and local connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Popular Experiences</h4>
+                    <ul>
+                        <li><a href="#terracotta">Terracotta Workshops</a></li>
+                        <li><a href="#cooking">Bengali Cooking</a></li>
+                        <li><a href="#heritage">Heritage Tours</a></li>
+                        <li><a href="#music">Music Classes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Experience Types</h4>
+                    <ul>
+                        <li><a href="#craft">Traditional Crafts</a></li>
+                        <li><a href="#culinary">Culinary Classes</a></li>
+                        <li><a href="#heritage">Heritage Tours</a></li>
+                        <li><a href="#music">Music & Dance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Booking Guidelines</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Bengal. Supporting West Bengal Tourism Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/bengali-animations.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

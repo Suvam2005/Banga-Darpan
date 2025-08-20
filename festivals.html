@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Festivals - Heritage Bengal</title>
+    <meta name="description" content="Experience West Bengal's vibrant cultural festivals including Durga Puja, Kali Puja, and traditional folk celebrations.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Kalam:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/bengali-design-system.css">
+    <link rel="stylesheet" href="css/bengali-animations.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo & Brand -->
+                <div class="brand">
+                    <div class="logo">
+                        <span class="bengali-char">হ</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Heritage Bengal</h1>
+                        <p class="bengali">ঐতিহ্য বাংলা</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                            <small class="bengali">হোম</small>
+                        </a></li>
+                        <li><a href="destinations.html" class="nav-link">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Heritage Sites</span>
+                            <small class="bengali">ঐতিহ্য</small>
+                        </a></li>
+                        <li><a href="festivals.html" class="nav-link active">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Festivals</span>
+                            <small class="bengali">উৎসব</small>
+                        </a></li>
+                        <li><a href="experiences.html" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Experiences</span>
+                            <small class="bengali">অভিজ্ঞতা</small>
+<a href="artists.html" class="nav-link">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Artists</span>
+                        <small class="bengali">শিল্পী</small>
+                    </a>
+                        </a></li>
+                        <li><a href="guides.html" class="nav-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Local Guides</span>
+                            <small class="bengali">গাইড</small>
+                        </a></li>
+                        <li><a href="trip-planner.html" class="nav-link">
+                            <i class="fas fa-route"></i>
+                            <span>Plan Trip</span>
+                            <small class="bengali">পরিকল্পনা</small>
+                        </a></li>
+                        <li><a href="food-guide.html" class="nav-link">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Guide</span>
+                            <small class="bengali">খাবার</small>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">Cultural Festivals</h1>
+                <p class="page-subtitle bengali">সাংস্কৃতিক উৎসবসমূহ</p>
+                <p class="page-description">
+                    Immerse yourself in Bengal's vibrant festival culture, from the grandeur of Durga Puja 
+                    to intimate folk celebrations that showcase the region's rich traditions and community spirit.
+                </p>
+            </div>
+        </div>
+        <div class="heritage-pattern"></div>
+    </section>
+
+    <!-- Festival Calendar Section -->
+    <section class="festival-calendar-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Festival Calendar</h2>
+                <p>Plan your visit around Bengal's most spectacular celebrations</p>
+            </div>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="calendar-nav">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h3 id="currentMonth">2025</h3>
+                    <button id="nextMonth" class="calendar-nav">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div id="festivalCalendar" class="festival-calendar">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="festivalSearch" placeholder="Search festivals...">
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all" data-type="category">
+                        <i class="fas fa-th-large"></i>
+                        All Festivals
+                    </button>
+                    <button class="filter-btn" data-filter="religious" data-type="category">
+                        <i class="fas fa-pray"></i>
+                        Religious
+                    </button>
+                    <button class="filter-btn" data-filter="cultural" data-type="category">
+                        <i class="fas fa-theater-masks"></i>
+                        Cultural
+                    </button>
+                    <button class="filter-btn" data-filter="folk" data-type="category">
+                        <i class="fas fa-music"></i>
+                        Folk
+                    </button>
+                    <button class="filter-btn" data-filter="unesco" data-type="special">
+                        <i class="fas fa-star"></i>
+                        UNESCO Recognized
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Festival Section -->
+    <section class="featured-festival-section">
+        <div class="container">
+            <div class="featured-festival" id="featuredFestival">
+                <!-- Featured festival will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Festivals Grid -->
+    <section class="festivals-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Festivals</h2>
+                <p>Discover the cultural richness of Bengal through its celebrations</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="festivalsLoading" class="loading">
+                <div class="spinner"></div>
+            </div>
+            
+            <!-- Festivals Grid -->
+            <div id="festivalsGrid" class="festivals-grid">
+                <!-- Festivals will be loaded dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="festivalsEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>No festivals found</h3>
+                <p>Try adjusting your search or filters to find celebrations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Experience Section -->
+    <section class="festival-experience-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Festival Experiences</h2>
+                <p class="bengali">উৎসবের অভিজ্ঞতা</p>
+            </div>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <i class="fas fa-drum"></i>
+                    </div>
+                    <h3>Dhak Performance</h3>
+                    <p>Experience the rhythmic beats of traditional dhak drums during Durga Puja celebrations.</p>
+                    <a href="experiences.html" class="experience-link">Learn More</a>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Pandal Art Tours</h3>
+                    <p>Discover magnificent pandal artistry and themed decorations with expert guides.</p>
+                    <a href="experiences.html" class="experience-link">Learn More</a>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Festival Food Tours</h3>
+                    <p>Taste authentic festival delicacies and learn their cultural significance.</p>
+                    <a href="food-guide.html" class="experience-link">Learn More</a>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h3>Cultural Performances</h3>
+                    <p>Participate in traditional dance, music, and theater performances during festivals.</p>
+                    <a href="experiences.html" class="experience-link">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Guidelines Section -->
+    <section class="festival-guidelines-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Festival Participation Guidelines</h2>
+                <p>Respectful ways to enjoy and participate in Bengali festivals</p>
+            </div>
+            <div class="guidelines-grid">
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Dress Code</h3>
+                    <p>Wear modest, comfortable clothing. Traditional Bengali attire is appreciated during religious festivals.</p>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photography</h3>
+                    <p>Ask permission before photographing people or religious ceremonies. Some areas may restrict photography.</p>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Participation</h3>
+                    <p>Visitors are welcome to participate respectfully. Follow local customs and listen to organizers.</p>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Environment</h3>
+                    <p>Help keep festival areas clean. Use eco-friendly materials and support sustainable celebrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Travel Assistant -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>Heritage Assistant</h4>
+                <span class="bengali">ঐতিহ্য সহায়ক</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Welcome to Bengal's festival guide! I can help you discover when and where to experience our vibrant celebrations. Which festival interests you?</p>
+                    <small class="bengali">নমস্কার! আমি উৎসব সম্পর্কে সাহায্য করতে পারি।</small>
+                </div>
+                <div class="message-time"></div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" id="chatInput" placeholder="Ask about festivals, dates, celebrations...">
+                <button id="voiceInput" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Float Button -->
+    <button class="chatbot-float" id="chatbotFloat">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge" id="chatNotification">1</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <h3>Heritage Bengal</h3>
+                    </div>
+                    <p>Discover West Bengal's rich cultural heritage through authentic experiences and local connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Popular Festivals</h4>
+                    <ul>
+                        <li><a href="#durga-puja">Durga Puja</a></li>
+                        <li><a href="#kali-puja">Kali Puja</a></li>
+                        <li><a href="#poila-boishakh">Poila Boishakh</a></li>
+                        <li><a href="#jagaddhatri-puja">Jagaddhatri Puja</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Experiences</h4>
+                    <ul>
+                        <li><a href="festivals.html">Cultural Festivals</a></li>
+                        <li><a href="experiences.html">Craft Workshops</a></li>
+                        <li><a href="food-guide.html">Culinary Tours</a></li>
+                        <li><a href="guides.html">Local Guides</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Travel Guidelines</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Bengal. Supporting West Bengal Tourism Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/bengali-animations.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

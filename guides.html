@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Heritage Guides - Heritage Bengal</title>
+    <meta name="description" content="Connect with certified local heritage guides in West Bengal for authentic cultural tours and personalized travel experiences.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Kalam:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/bengali-design-system.css">
+    <link rel="stylesheet" href="css/bengali-animations.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo & Brand -->
+                <div class="brand">
+                    <div class="logo">
+                        <span class="bengali-char">হ</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Heritage Bengal</h1>
+                        <p class="bengali">ঐতিহ্য বাংলা</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                            <small class="bengali">হোম</small>
+                        </a></li>
+                        <li><a href="destinations.html" class="nav-link">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Heritage Sites</span>
+                            <small class="bengali">ঐতিহ্য</small>
+                        </a></li>
+                        <li><a href="festivals.html" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Festivals</span>
+                            <small class="bengali">উৎসব</small>
+                        </a></li>
+                        <li><a href="experiences.html" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Experiences</span>
+                            <small class="bengali">অভিজ্ঞতা</small>
+<a href="artists.html" class="nav-link">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Artists</span>
+                        <small class="bengali">শিল্পী</small>
+                    </a>
+                        </a></li>
+                        <li><a href="guides.html" class="nav-link active">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Local Guides</span>
+                            <small class="bengali">গাইড</small>
+                        </a></li>
+                        <li><a href="trip-planner.html" class="nav-link">
+                            <i class="fas fa-route"></i>
+                            <span>Plan Trip</span>
+                            <small class="bengali">পরিকল্পনা</small>
+                        </a></li>
+                        <li><a href="food-guide.html" class="nav-link">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Guide</span>
+                            <small class="bengali">খাবার</small>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">Local Heritage Guides</h1>
+                <p class="page-subtitle bengali">স্থানীয় ঐতিহ্য গাইডগণ</p>
+                <p class="page-description">
+                    Connect with certified local experts who bring Bengal's heritage to life through passionate 
+                    storytelling, deep cultural knowledge, and authentic insider experiences.
+                </p>
+            </div>
+        </div>
+        <div class="heritage-pattern"></div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="guideSearch" placeholder="Search guides by name or specialty...">
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all" data-type="availability">
+                        <i class="fas fa-th-large"></i>
+                        All Guides
+                    </button>
+                    <button class="filter-btn" data-filter="available" data-type="availability">
+                        <i class="fas fa-check-circle"></i>
+                        Available Now
+                    </button>
+                    <button class="filter-btn" data-filter="certified" data-type="special">
+                        <i class="fas fa-certificate"></i>
+                        Certified
+                    </button>
+                    <button class="filter-btn" data-filter="heritage" data-type="specialty">
+                        <i class="fas fa-landmark"></i>
+                        Heritage Specialists
+                    </button>
+                    <button class="filter-btn" data-filter="photography" data-type="specialty">
+                        <i class="fas fa-camera"></i>
+                        Photo Tours
+                    </button>
+                </div>
+                <div class="sort-controls">
+                    <select id="sortGuides">
+                        <option value="rating">Sort by Rating</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="experience">Experience Level</option>
+                        <option value="reviews">Most Reviews</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Guide Section -->
+    <section class="featured-guide-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Guide of the Month</h2>
+                <p>Meet our featured heritage expert</p>
+            </div>
+            <div class="featured-guide" id="featuredGuide">
+                <!-- Featured guide will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Guides Grid -->
+    <section class="guides-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Certified Heritage Guides</h2>
+                <p>Discover Bengal through local expertise</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="guidesLoading" class="loading">
+                <div class="spinner"></div>
+            </div>
+            
+            <!-- Guides Grid -->
+            <div id="guidesGrid" class="guides-grid">
+                <!-- Guides will be loaded dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="guidesEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>No guides found</h3>
+                <p>Try adjusting your search or filters to find heritage guides.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Specialties Section -->
+    <section class="guide-specialties-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Guide Specialties</h2>
+                <p class="bengali">গাইডদের বিশেষত্ব</p>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-card heritage">
+                    <div class="specialty-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Heritage Architecture</h3>
+                    <p>Expert guides specializing in Bengal's architectural marvels, from Mughal palaces to colonial buildings.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Palace Tours</span>
+                        <span class="feature-tag">Temple Architecture</span>
+                        <span class="feature-tag">Colonial Heritage</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card cultural">
+                    <div class="specialty-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h3>Cultural Heritage</h3>
+                    <p>Guides who bring alive Bengal's cultural traditions, festivals, and performing arts heritage.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Festival Tours</span>
+                        <span class="feature-tag">Cultural Programs</span>
+                        <span class="feature-tag">Traditional Arts</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card culinary">
+                    <div class="specialty-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Culinary Heritage</h3>
+                    <p>Food-focused guides who explore Bengal's culinary traditions and authentic local dining experiences.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Food Tours</span>
+                        <span class="feature-tag">Market Visits</span>
+                        <span class="feature-tag">Cooking Classes</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card photography">
+                    <div class="specialty-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photography Tours</h3>
+                    <p>Specialized guides for photographers seeking the best angles and stories behind Bengal's visual heritage.</p>
+                    <div class="specialty-features">
+                        <span class="feature-tag">Photo Walks</span>
+                        <span class="feature-tag">Best Locations</span>
+                        <span class="feature-tag">Timing Tips</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Information Section -->
+    <section class="booking-info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How to Book a Guide</h2>
+                <p>Simple steps to secure your expert guide</p>
+            </div>
+            <div class="booking-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Select Your Guide</h3>
+                        <p>Browse profiles, read reviews, and choose a guide based on your interests and travel dates.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Check Availability</h3>
+                        <p>View real-time availability and select your preferred dates and tour duration.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Customize Your Tour</h3>
+                        <p>Discuss your interests with the guide to personalize your heritage experience.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Confirm & Pay</h3>
+                        <p>Secure your booking with payment and receive detailed meeting instructions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Benefits Section -->
+    <section class="guide-benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Local Heritage Guides?</h2>
+                <p>The advantages of expert local guidance</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Local Insights</h3>
+                    <p>Discover hidden stories and lesser-known facts that only locals know about heritage sites.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Language Bridge</h3>
+                    <p>Navigate language barriers and communicate effectively with local artisans and communities.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Time Efficiency</h3>
+                    <p>Maximize your time with optimized routes and skip-the-line access to popular attractions.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safety & Security</h3>
+                    <p>Travel safely with guides who know the areas well and can ensure your security.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Cultural Respect</h3>
+                    <p>Learn appropriate customs and etiquette for respectful interaction with local traditions.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Personal Connection</h3>
+                    <p>Form meaningful connections and gain deeper appreciation for Bengal's cultural heritage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Guide Section -->
+    <section class="become-guide-section">
+        <div class="container">
+            <div class="become-guide-content">
+                <div class="become-guide-text">
+                    <h2>Become a Heritage Guide</h2>
+                    <p class="bengali">ঐতিহ্য গাইড হয়ে উঠুন</p>
+                    <p>Share your passion for Bengal's heritage with travelers from around the world. Join our community of certified local guides and help preserve cultural knowledge.</p>
+                    <ul class="guide-requirements">
+                        <li><i class="fas fa-check"></i> Deep knowledge of local heritage</li>
+                        <li><i class="fas fa-check"></i> Excellent communication skills</li>
+                        <li><i class="fas fa-check"></i> Professional training provided</li>
+                        <li><i class="fas fa-check"></i> Flexible earning opportunities</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Apply to Become a Guide
+                    </a>
+                </div>
+                <div class="become-guide-image">
+                    <div class="guide-illustration">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Travel Assistant -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>Heritage Assistant</h4>
+                <span class="bengali">ঐতিহ্য সহায়ক</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Looking for the perfect heritage guide? I can help you find guides based on your interests, budget, and travel dates. What kind of experience are you seeking?</p>
+                    <small class="bengali">নমস্কার! আমি গাইড খোঁজার ব্যাপারে সাহায্য করতে পারি।</small>
+                </div>
+                <div class="message-time"></div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" id="chatInput" placeholder="Ask about guides, specialties, booking...">
+                <button id="voiceInput" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Float Button -->
+    <button class="chatbot-float" id="chatbotFloat">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge" id="chatNotification">1</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <h3>Heritage Bengal</h3>
+                    </div>
+                    <p>Discover West Bengal's rich cultural heritage through authentic experiences and local connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Guide Specialties</h4>
+                    <ul>
+                        <li><a href="#heritage">Heritage Architecture</a></li>
+                        <li><a href="#cultural">Cultural Heritage</a></li>
+                        <li><a href="#culinary">Culinary Tours</a></li>
+                        <li><a href="#photography">Photography Guides</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>For Guides</h4>
+                    <ul>
+                        <li><a href="#">Become a Guide</a></li>
+                        <li><a href="#">Guide Training</a></li>
+                        <li><a href="#">Guide Resources</a></li>
+                        <li><a href="#">Guide Community</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Booking Guidelines</a></li>
+                        <li><a href="#">Safety Standards</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Bengal. Supporting West Bengal Tourism Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/bengali-animations.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

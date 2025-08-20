@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trip Planner - Heritage Bengal</title>
+    <meta name="description" content="Plan your perfect heritage tour of West Bengal with our AI-powered trip planner. Create custom itineraries with drag-and-drop interface.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Kalam:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/bengali-design-system.css">
+    <link rel="stylesheet" href="css/bengali-animations.css">
+    <link rel="stylesheet" href="css/distance-calculator.css">
+    <link rel="stylesheet" href="css/trip-planner.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo & Brand -->
+                    <div class="logo1">
+                        <img src="images/home/ChatGPT Image Aug 18, 2025, 12_41_59 PM.png" class="logo-img">
+                    </div>
+
+                <!-- Navigation -->
+                <nav class="nav-main">
+                    <ul class="nav-list nav-list-1">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                            <small class="bengali">হোম</small>
+                        </a></li>
+                        <li><a href="destinations.html" class="nav-link nav-link2">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Heritage Sites</span>
+                            <small class="bengali">ঐতিহ্য</small>
+                        </a></li>
+                        <li><a href="festivals.html" class="nav-link nav-link3">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Festivals</span>
+                            <small class="bengali">উৎসব</small>
+                        </a></li>
+                        <li><a href="experiences.html" class="nav-link nav-link4">
+                            <i class="fas fa-users"></i>
+                            <span>Experiences</span>
+                            <small class="bengali">অভিজ্ঞতা</small>
+                        </a></li>
+                        <li><a href="guides.html" class="nav-link nav-link5">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Local Guides</span>
+                            <small class="bengali">গাইড</small>
+                        </a></li>
+                        <a href="artists.html" class="nav-link nav-link6">
+                            <i class="fas fa-paint-brush"></i>
+                            <span>Artists</span>
+                            <small class="bengali">শিল্পী</small>
+                        </a>
+                        <li><a href="trip-planner.html" class="nav-link active nav-link7">
+                            <i class="fas fa-route"></i>
+                            <span>Plan Trip</span>
+                            <small class="bengali">পরিকল্পনা</small>
+                        </a></li>
+                        <li><a href="food-guide.html" class="nav-link nav-link8">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Guide</span>
+                            <small class="bengali">খাবার</small>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">AI Trip Planner</h1>
+                <p class="page-subtitle bengali">এআই ভ্রমণ পরিকল্পনাকারী</p>
+                <p class="page-description">
+                    Create your perfect Bengal heritage journey with our intelligent trip planner. 
+                    Get personalized recommendations, build custom itineraries, and discover hidden gems.
+                </p>
+            </div>
+        </div>
+        <div class="heritage-pattern"></div>
+    </section>
+
+    <!-- Trip Planner Interface -->
+    <section class="trip-planner-section">
+        <div class="container">
+            <div class="planner-layout">
+                <!-- Trip Setup Sidebar -->
+                <aside class="trip-setup-sidebar">
+                    <div class="setup-section">
+                        <h3><i class="fas fa-cog"></i> Trip Setup</h3>
+                        
+                        <!-- Trip Duration -->
+                        <div class="input-group">
+                            <label for="tripDuration">Trip Duration</label>
+                            <select id="tripDuration">
+                                <option value="1">1 Day</option>
+                                <option value="2">2 Days</option>
+                                <option value="3" selected>3 Days</option>
+                                <option value="4">4 Days</option>
+                                <option value="5">5 Days</option>
+                                <option value="7">1 Week</option>
+                                <option value="14">2 Weeks</option>
+                            </select>
+                        </div>
+
+                        <!-- Travel Dates -->
+                        <div class="input-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate">
+                        </div>
+
+                        <!-- Budget Range -->
+                        <div class="input-group">
+                            <label for="budget">Budget Range (₹)</label>
+                            <select id="budget">
+                                <option value="budget">Budget (₹5,000-15,000)</option>
+                                <option value="mid" selected>Mid-range (₹15,000-35,000)</option>
+                                <option value="luxury">Luxury (₹35,000+)</option>
+                            </select>
+                        </div>
+
+                        <!-- Travel Style -->
+                        <div class="input-group">
+                            <label>Travel Style</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="heritage" checked>
+                                    <span>Heritage & Culture</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="culinary">
+                                    <span>Food & Culinary</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="festivals">
+                                    <span>Festivals & Events</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="photography">
+                                    <span>Photography</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="spiritual">
+                                    <span>Spiritual Journey</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Quick Templates -->
+                        <div class="template-section">
+                            <h4>Quick Templates</h4>
+                            <div class="template-buttons">
+                                <button class="template-btn" data-template="heritage-classic">
+                                    <i class="fas fa-landmark"></i>
+                                    Classic Heritage
+                                </button>
+                                <button class="template-btn" data-template="cultural-immersion">
+                                    <i class="fas fa-theater-masks"></i>
+                                    Cultural Immersion
+                                </button>
+                                <button class="template-btn" data-template="foodie-adventure">
+                                    <i class="fas fa-utensils"></i>
+                                    Foodie Adventure
+                                </button>
+                                <button class="template-btn" data-template="festival-special">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Festival Special
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button id="generateItinerary" class="btn btn-primary full-width">
+                            <i class="fas fa-magic"></i>
+                            Generate AI Itinerary
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Main Planner Area -->
+                <main class="planner-main">
+                    <!-- Itinerary Builder -->
+                    <div class="itinerary-builder">
+                        <div class="builder-header">
+                            <h2>Your Bengal Heritage Journey</h2>
+                            <div class="builder-actions">
+                                <button id="saveItinerary" class="btn btn-secondary">
+                                    <i class="fas fa-save"></i>
+                                    Save
+                                </button>
+                                <button id="shareItinerary" class="btn btn-secondary">
+                                    <i class="fas fa-share"></i>
+                                    Share
+                                </button>
+                                <button id="printItinerary" class="btn btn-secondary">
+                                    <i class="fas fa-print"></i>
+                                    Print
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Day-by-Day Itinerary -->
+                        <div id="itineraryDays" class="itinerary-days">
+                            <!-- Days will be generated dynamically -->
+                        </div>
+
+                        <!-- Add Day Button -->
+                        <button id="addDay" class="add-day-btn">
+                            <i class="fas fa-plus"></i>
+                            Add Another Day
+                        </button>
+                    </div>
+
+                    <!-- Trip Summary -->
+                    <div class="trip-summary">
+                        <h3>Trip Summary</h3>
+                        <div class="summary-stats">
+                            <div class="stat">
+                                <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="totalDays">3</span>
+                                    <span class="stat-label">Days</span>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="totalDestinations">0</span>
+                                    <span class="stat-label">Destinations</span>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="totalCost">₹0</span>
+                                    <span class="stat-label">Estimated Cost</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Activity Library -->
+                <aside class="activity-library">
+                    <div class="library-section">
+                        <h3><i class="fas fa-th-large"></i> Activity Library</h3>
+                        
+                        <!-- Search Activities -->
+                        <div class="activity-search">
+                            <input type="text" id="activitySearch" placeholder="Search activities...">
+                        </div>
+
+                        <!-- Activity Categories -->
+                        <div class="activity-categories">
+                            <button class="category-btn active" data-category="all">
+                                <i class="fas fa-th-large"></i>
+                                All
+                            </button>
+                            <button class="category-btn" data-category="heritage">
+                                <i class="fas fa-landmark"></i>
+                                Heritage
+                            </button>
+                            <button class="category-btn" data-category="cultural">
+                                <i class="fas fa-theater-masks"></i>
+                                Cultural
+                            </button>
+                            <button class="category-btn" data-category="food">
+                                <i class="fas fa-utensils"></i>
+                                Food
+                            </button>
+                            <button class="category-btn" data-category="experience">
+                                <i class="fas fa-users"></i>
+                                Experience
+                            </button>
+                        </div>
+
+                        <!-- Activities List -->
+                        <div id="activitiesList" class="activities-list">
+                            <!-- Activities will be loaded dynamically -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Integration -->
+    <section class="weather-section">
+        <div class="container">
+            <div class="weather-widget">
+                <h3><i class="fas fa-cloud-sun"></i> Weather Forecast</h3>
+<!-- Distance Calculator Section -->
+    <section class="distance-calculator-section">
+        <div class="container">
+            <div class="distance-calculator-container">
+                <h2><i class="fas fa-route"></i> Travel Distance Estimator</h2>
+                <p class="page-description text-center">
+                    Estimate travel distance and time between West Bengal destinations with different transport options.
+                </p>
+                
+                <div class="distance-calculator-form">
+                    <div class="form-group">
+                        <label for="startLocation">Starting Location</label>
+                        <select id="startLocation">
+                            <option value="">Select starting location</option>
+                            <option value="kolkata">Kolkata</option>
+                            <option value="darjeeling">Darjeeling</option>
+                            <option value="siliguri">Siliguri</option>
+                            <option value="howrah">Howrah</option>
+                            <option value="durgapur">Durgapur</option>
+                            <option value="asansol">Asansol</option>
+                            <option value="malda">Malda</option>
+                            <option value="coochbehar">Cooch Behar</option>
+                            <option value="jalpaiguri">Jalpaiguri</option>
+                            <option value="bankura">Bankura</option>
+                            <option value="bishnupur">Bishnupur</option>
+                            <option value="purulia">Purulia</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="endLocation">Destination</label>
+                        <select id="endLocation">
+                            <option value="">Select destination</option>
+                            <option value="kolkata">Kolkata</option>
+                            <option value="darjeeling">Darjeeling</option>
+                            <option value="siliguri">Siliguri</option>
+                            <option value="howrah">Howrah</option>
+                            <option value="durgapur">Durgapur</option>
+                            <option value="asansol">Asansol</option>
+                            <option value="malda">Malda</option>
+                            <option value="coochbehar">Cooch Behar</option>
+                            <option value="jalpaiguri">Jalpaiguri</option>
+                            <option value="bankura">Bankura</option>
+                            <option value="bishnupur">Bishnupur</option>
+                            <option value="purulia">Purulia</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Transport Options</label>
+                    <div class="transport-options">
+                        <div class="transport-option" data-transport="bus">
+                            <i class="fas fa-bus"></i>
+                            <span>Bus</span>
+                        </div>
+                        <div class="transport-option" data-transport="train">
+                            <i class="fas fa-train"></i>
+                            <span>Train</span>
+                        </div>
+                        <div class="transport-option" data-transport="car">
+                            <i class="fas fa-car"></i>
+                            <span>Car</span>
+                        </div>
+                        <div class="transport-option" data-transport="airplane">
+                            <i class="fas fa-plane"></i>
+                            <span>Airplane</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="calculateDistance" class="calculate-btn">
+                    <i class="fas fa-calculator"></i>
+                    Calculate Distance & Time
+                </button>
+                
+                <div class="results-container" id="distanceResults">
+                    <h3 class="results-header">Travel Information</h3>
+                    <div class="distance-result" id="distanceValue">-- km</div>
+                    <div class="transport-details" id="transportDetails">
+                        <!-- Transport details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+                <div id="weatherForecast" class="weather-forecast">
+                    <!-- Weather data will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Travel Assistant -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>Trip Planning Assistant</h4>
+                <span class="bengali">ভ্রমণ পরিকল্পনা সহায়ক</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+<script src="js/distance-calculator.js"></script>
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>I'm your AI trip planning assistant! I can help you create the perfect Bengal heritage itinerary. What kind of experience are you looking for?</p>
+                    <small class="bengali">নমস্কার! আমি আপনার ভ্রমণ পরিকল্পনায় সাহায্য করব।</small>
+                </div>
+                <div class="message-time"></div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" id="chatInput" placeholder="Ask about itineraries, destinations, timing...">
+                <button id="voiceInput" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Float Button -->
+    <button class="chatbot-float" id="chatbotFloat">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge" id="chatNotification">1</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <h3>Heritage Bengal</h3>
+                    </div>
+                    <p>Discover West Bengal's rich cultural heritage through authentic experiences and local connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Trip Templates</h4>
+                    <ul>
+                        <li><a href="#heritage">Classic Heritage</a></li>
+                        <li><a href="#cultural">Cultural Immersion</a></li>
+                        <li><a href="#foodie">Foodie Adventure</a></li>
+                        <li><a href="#festival">Festival Special</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Planning Tools</h4>
+                    <ul>
+                        <li><a href="#">AI Recommendations</a></li>
+                        <li><a href="#">Weather Forecast</a></li>
+                        <li><a href="#">Budget Calculator</a></li>
+                        <li><a href="#">Booking Assistant</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Planning Guide</a></li>
+                        <li><a href="#">Travel Tips</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Bengal. Supporting West Bengal Tourism Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/bengali-animations.js"></script>
+    <script src="js/trip-planner.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

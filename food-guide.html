@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengali Food Guide - Heritage Bengal</title>
+    <meta name="description" content="Discover authentic Bengali cuisine with traditional recipes, restaurant guides, and culinary experiences in West Bengal.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Kalam:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/bengali-design-system.css">
+    <link rel="stylesheet" href="css/bengali-animations.css">
+    <link rel="stylesheet" href="css/food-guide.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo & Brand -->
+                <div class="brand">
+                    <div class="logo">
+                        <span class="bengali-char">হ</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Heritage Bengal</h1>
+                        <p class="bengali">ঐতিহ্য বাংলা</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                            <small class="bengali">হোম</small>
+                        </a></li>
+                        <li><a href="destinations.html" class="nav-link">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Heritage Sites</span>
+                            <small class="bengali">ঐতিহ্য</small>
+                        </a></li>
+                        <li><a href="festivals.html" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Festivals</span>
+                            <small class="bengali">উৎসব</small>
+                        </a></li>
+                        <li><a href="experiences.html" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Experiences</span>
+<a href="artists.html" class="nav-link">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Artists</span>
+                        <small class="bengali">শিল্পী</small>
+                    </a>
+                            <small class="bengali">অভিজ্ঞতা</small>
+                        </a></li>
+                        <li><a href="guides.html" class="nav-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Local Guides</span>
+                            <small class="bengali">গাইড</small>
+                        </a></li>
+                        <li><a href="trip-planner.html" class="nav-link">
+                            <i class="fas fa-route"></i>
+                            <span>Plan Trip</span>
+                            <small class="bengali">পরিকল্পনা</small>
+                        </a></li>
+                        <li><a href="food-guide.html" class="nav-link active">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Guide</span>
+                            <small class="bengali">খাবার</small>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero food-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">Bengali Food Guide</h1>
+                <p class="page-subtitle bengali">বাঙালি খাবারের গাইড</p>
+                <p class="page-description">
+                    Embark on a culinary journey through Bengal's rich gastronomic heritage. 
+                    Discover authentic recipes, find the best restaurants, and learn about the cultural stories behind each dish.
+                </p>
+            </div>
+        </div>
+        <div class="heritage-pattern"></div>
+    </section>
+
+    <!-- Food Categories Navigation -->
+    <section class="food-nav-section">
+        <div class="container">
+            <div class="food-nav">
+                <button class="food-nav-btn active" data-category="all">
+                    <i class="fas fa-th-large"></i>
+                    All Dishes
+                </button>
+                <button class="food-nav-btn" data-category="rice-dishes">
+                    <i class="fas fa-seedling"></i>
+                    Rice Dishes
+                </button>
+                <button class="food-nav-btn" data-category="fish-curry">
+                    <i class="fas fa-fish"></i>
+                    Fish Curry
+                </button>
+                <button class="food-nav-btn" data-category="sweets">
+                    <i class="fas fa-birthday-cake"></i>
+                    Bengali Sweets
+                </button>
+                <button class="food-nav-btn" data-category="street-food">
+                    <i class="fas fa-shopping-cart"></i>
+                    Street Food
+                </button>
+                <button class="food-nav-btn" data-category="vegetarian">
+                    <i class="fas fa-leaf"></i>
+                    Vegetarian
+                </button>
+                <button class="food-nav-btn" data-category="festive">
+                    <i class="fas fa-star"></i>
+                    Festival Foods
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="foodSearch" placeholder="Search dishes, recipes, restaurants...">
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all" data-type="type">
+                        <i class="fas fa-th-large"></i>
+                        All Foods
+                    </button>
+                    <button class="filter-btn" data-filter="vegetarian" data-type="type">
+                        <i class="fas fa-leaf"></i>
+                        Vegetarian
+                    </button>
+                    <button class="filter-btn" data-filter="non-vegetarian" data-type="type">
+                        <i class="fas fa-drumstick-bite"></i>
+                        Non-Veg
+                    </button>
+                    <button class="filter-btn" data-filter="sweet" data-type="type">
+                        <i class="fas fa-candy-cane"></i>
+                        Sweets
+                    </button>
+                    <button class="filter-btn" data-filter="popular" data-type="special">
+                        <i class="fas fa-fire"></i>
+                        Popular
+                    </button>
+                </div>
+                <div class="view-toggle">
+                    <button id="gridView" class="view-btn active">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button id="listView" class="view-btn">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Recipe Section -->
+    <section class="featured-recipe-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recipe of the Day</h2>
+                <p>Master this authentic Bengali dish</p>
+            </div>
+            <div class="featured-recipe" id="featuredRecipe">
+                <!-- Featured recipe will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Encyclopedia -->
+    <section class="food-encyclopedia-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bengali Food Encyclopedia</h2>
+                <p class="bengali">বাঙালি খাবারের বিশ্বকোষ</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="foodLoading" class="loading">
+                <div class="spinner"></div>
+            </div>
+            
+            <!-- Food Grid -->
+            <div id="foodGrid" class="food-grid">
+                <!-- Food items will be loaded dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="foodEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>No dishes found</h3>
+                <p>Try adjusting your search or filters to find Bengali dishes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Recommendations -->
+    <section class="restaurant-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Best Bengali Restaurants</h2>
+                <p>Where to taste authentic Bengali cuisine</p>
+            </div>
+            <div class="restaurant-grid" id="restaurantGrid">
+                <!-- Restaurant recommendations will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Culture Section -->
+    <section class="food-culture-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bengali Food Culture</h2>
+                <p class="bengali">বাঙালি খাদ্য সংস্কৃতি</p>
+            </div>
+            <div class="culture-grid">
+                <div class="culture-card">
+                    <div class="culture-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Meal Times</h3>
+                    <p>Understanding Bengali meal structure from morning tea to late dinner, including the traditional five-course sequence.</p>
+                    <div class="culture-details">
+                        <span class="detail-item">Morning: Bed Tea & Breakfast</span>
+                        <span class="detail-item">Afternoon: Heavy Lunch</span>
+                        <span class="detail-item">Evening: Light Snacks</span>
+                        <span class="detail-item">Night: Traditional Dinner</span>
+                    </div>
+                </div>
+                
+                <div class="culture-card">
+                    <div class="culture-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Seasonal Eating</h3>
+                    <p>How Bengali cuisine adapts to seasons, from summer's cooling foods to winter's warming dishes and monsoon specialties.</p>
+                    <div class="culture-details">
+                        <span class="detail-item">Summer: Ilish & Doi</span>
+                        <span class="detail-item">Monsoon: Khichuri & Bhaja</span>
+                        <span class="detail-item">Winter: Pithe & Patishapta</span>
+                        <span class="detail-item">Spring: Neem & Shukto</span>
+                    </div>
+                </div>
+                
+                <div class="culture-card">
+                    <div class="culture-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Food & Emotions</h3>
+                    <p>The deep emotional connection Bengalis have with food, from mother's cooking to festival preparations and community dining.</p>
+                    <div class="culture-details">
+                        <span class="detail-item">Maa'er Haater Ranna</span>
+                        <span class="detail-item">Festival Cooking</span>
+                        <span class="detail-item">Community Feasts</span>
+                        <span class="detail-item">Food as Love Language</span>
+                    </div>
+                </div>
+                
+                <div class="culture-card">
+                    <div class="culture-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Dining Etiquette</h3>
+                    <p>Traditional Bengali dining customs, from hand-eating to the proper sequence of courses and hospitality traditions.</p>
+                    <div class="culture-details">
+                        <span class="detail-item">Hand Eating Tradition</span>
+                        <span class="detail-item">Course Sequence</span>
+                        <span class="detail-item">Guest Hospitality</span>
+                        <span class="detail-item">Banana Leaf Dining</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cooking Classes Section -->
+    <section class="cooking-classes-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Learn Bengali Cooking</h2>
+                <p>Master authentic techniques with local chefs</p>
+            </div>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://pixabay.com/get/g1fc53836a7dca9f57579a41281d63737bbf34c1ca3aeadbc98e0e6de03dd15dc8b9cb240c84fdee50bb06ea99dd30759128282b080272d353216b09433ee7e59_1280.jpg" alt="Bengali Cooking Class">
+                    </div>
+                    <div class="class-content">
+                        <h3>Fish Curry Masterclass</h3>
+                        <p>Learn to prepare authentic Bengali fish curry with traditional spices and techniques.</p>
+                        <div class="class-details">
+                            <span class="class-duration"><i class="fas fa-clock"></i> 3 hours</span>
+                            <span class="class-price"><i class="fas fa-rupee-sign"></i> 2,500</span>
+                        </div>
+                        <a href="experiences.html" class="class-btn">Book Class</a>
+                    </div>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://pixabay.com/get/gfa555904c312b7b57a306f205bdaa9e29a7f13dd1dcb7e6513f8287147814d98e501caa2d8cd66ebf22f013ad8432d6bc67c78fb93195b31ca21be6a9412767a_1280.jpg" alt="Sweet Making Class">
+                    </div>
+                    <div class="class-content">
+                        <h3>Bengali Sweets Workshop</h3>
+                        <p>Master the art of making rasgulla, sandesh, and other traditional Bengali sweets.</p>
+                        <div class="class-details">
+                            <span class="class-duration"><i class="fas fa-clock"></i> 4 hours</span>
+                            <span class="class-price"><i class="fas fa-rupee-sign"></i> 3,000</span>
+                        </div>
+                        <a href="experiences.html" class="class-btn">Book Class</a>
+                    </div>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://pixabay.com/get/ga6ff100aebde731c247d4ce9c92a98534aad7ee997aec7fec9aa80a29101259c3cb385521932a843c993fd5d779cc8444e3b55e2402e920a4cd390c241b257ba_1280.jpg" alt="Street Food Tour">
+                    </div>
+                    <div class="class-content">
+                        <h3>Street Food Adventure</h3>
+                        <p>Explore Kolkata's street food scene with a guided tour and tasting experience.</p>
+                        <div class="class-details">
+                            <span class="class-duration"><i class="fas fa-clock"></i> 2 hours</span>
+                            <span class="class-price"><i class="fas fa-rupee-sign"></i> 1,500</span>
+                        </div>
+                        <a href="experiences.html" class="class-btn">Book Tour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Recipe Modal -->
+    <div id="recipeModal" class="recipe-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalRecipeTitle">Recipe Details</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalRecipeContent">
+                <!-- Recipe content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Food Assistant -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>Food Assistant</h4>
+                <span class="bengali">খাদ্য সহায়ক</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Welcome to Bengali cuisine! I can help you discover recipes, find restaurants, or learn about food culture. What would you like to explore?</p>
+                    <small class="bengali">নমস্কার! আমি বাঙালি খাবার সম্পর্কে সাহায্য করতে পারি।</small>
+                </div>
+                <div class="message-time"></div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" id="chatInput" placeholder="Ask about recipes, restaurants, ingredients...">
+                <button id="voiceInput" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Float Button -->
+    <button class="chatbot-float" id="chatbotFloat">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge" id="chatNotification">1</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <h3>Heritage Bengal</h3>
+                    </div>
+                    <p>Discover West Bengal's rich cultural heritage through authentic experiences and local connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Popular Dishes</h4>
+                    <ul>
+                        <li><a href="#fish-curry">Fish Curry</a></li>
+                        <li><a href="#rasgulla">Rasgulla</a></li>
+                        <li><a href="#khichuri">Khichuri</a></li>
+                        <li><a href="#mishti-doi">Mishti Doi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Food Categories</h4>
+                    <ul>
+                        <li><a href="#rice-dishes">Rice Dishes</a></li>
+                        <li><a href="#sweets">Bengali Sweets</a></li>
+                        <li><a href="#street-food">Street Food</a></li>
+                        <li><a href="#vegetarian">Vegetarian</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Learn More</h4>
+                    <ul>
+                        <li><a href="#">Cooking Classes</a></li>
+                        <li><a href="#">Food Tours</a></li>
+                        <li><a href="#">Recipe Collection</a></li>
+                        <li><a href="#">Food Culture</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Bengal. Supporting West Bengal Tourism Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/bengali-animations.js"></script>
+    <script src="js/food-guide.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
